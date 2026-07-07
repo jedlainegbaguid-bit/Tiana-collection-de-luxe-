@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tianna Collection de Luxe — Haute Couture Privée, Cotonou</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir: #14100d;
+    --noir-carte: #221a16;
+    --or: #b08d57;
+    --or-clair: #d9bd8c;
+    --bordeaux: #6b1e2e;
+    --creme: #f3ead9;
+    --creme-douce: #d9cdb8;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--noir);
+    color:var(--creme);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.serif{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .fil-or{
+    position:fixed;
+    top:0; left:50%;
+    width:1px;
+    height:100%;
+    background:linear-gradient(to bottom, transparent, var(--or) 8%, var(--or) 92%, transparent);
+    opacity:0.18;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  section{
+    position:relative;
+    z-index:2;
+    padding:7vh 8vw;
+  }
+
+  /* NAV */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:2rem 6vw;
+    background:linear-gradient(to bottom, rgba(20,16,13,0.9), transparent);
+  }
+  .monogramme{
+    font-family:'Fraunces',serif;
+    font-size:1.4rem;
+    letter-spacing:0.15em;
+    color:var(--or-clair);
+    border:1px solid var(--or);
+    width:44px; height:44px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;
+  }
+  nav .liens{display:flex; gap:2.5rem; font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase;}
+  nav .liens a{opacity:0.75; transition:opacity .3s;}
+  nav .liens a:hover{opacity:1; color:var(--or-clair);}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, rgba(176,141,87,0.14), transparent 60%),
+      linear-gradient(160deg, #1c1512 0%, #14100d 55%, #0d0a08 100%);
+    padding-top:0;
+  }
+  .hero .eyebrow{
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--or);
+    margin-bottom:1.6rem;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 5rem);
+    line-height:1.05;
+    max-width:14ch;
+    color:var(--creme);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--or-clair);
+  }
+  .hero .slogan{
+    margin-top:1.8rem;
+    font-size:1.05rem;
+    font-style:italic;
+    color:var(--creme-douce);
+    max-width:32ch;
+  }
+  .cta{
+    display:inline-block;
+    margin-top:3rem;
+    padding:1rem 2.6rem;
+    border:1px solid var(--or);
+    color:var(--or-clair);
+    font-size:0.8rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    transition:all .35s ease;
+    position:relative;
+  }
+  .cta:hover{background:var(--or); color:var(--noir);}
+  .cta.plein{background:var(--or); color:var(--noir);}
+  .cta.plein:hover{background:var(--or-clair); border-color:var(--or-clair);}
+
+  .defiler{
+    position:absolute; bottom:2.5rem;
+    font-size:0.7rem; letter-spacing:0.25em; text-transform:uppercase;
+    color:var(--creme-douce); opacity:0.6;
+  }
+
+  /* PHILOSOPHIE */
+  .philosophie{
+    max-width:780px;
+    margin:0 auto;
+    text-align:center;
+    padding-top:11vh; padding-bottom:11vh;
+  }
+  .philosophie .label{
+    font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--or);
+    display:block; margin-bottom:1.8rem;
+  }
+  .philosophie p{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height:1.6;
+    color:var(--creme-douce);
+  }
+
+  /* GALERIE */
+  .galerie{padding-top:2vh; padding-bottom:9vh;}
+  .galerie-grille{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:6px;
+    margin-top:2rem;
+  }
+  .vignette{
+    aspect-ratio:1;
+    background:linear-gradient(135deg, #2a201a, #17110d 60%, #241a16);
+    position:relative;
+    overflow:hidden;
+  }
+  .vignette::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(160deg, rgba(176,141,87,0.18), transparent 70%);
+  }
+  .vignette span{
+    position:absolute; bottom:8px; right:10px;
+    font-size:0.6rem; letter-spacing:0.15em; color:var(--or-clair); opacity:0.5;
+  }
+  @media (max-width:800px){ .galerie-grille{grid-template-columns:repeat(3,1fr);} }
+
+  /* SECTION TITRE générique */
+  .titre-section{text-align:center; margin-bottom:4rem;}
+  .titre-section .label{
+    font-size:0.75rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--or);
+    display:block; margin-bottom:1rem;
+  }
+  .titre-section h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    color:var(--creme);
+  }
+  .trait{
+    width:48px; height:1px; background:var(--or); margin:1.6rem auto 0;
+  }
+
+  /* LOOKBOOK */
+  .lookbook{padding-top:11vh; padding-bottom:11vh;}
+  .pieces{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2rem;
+    max-width:1200px;
+    margin:0 auto;
+  }
+  .piece{
+    background:var(--noir-carte);
+    border:1px solid rgba(176,141,87,0.15);
+  }
+  .piece .visuel{
+    aspect-ratio:3/4;
+    background:linear-gradient(150deg, #2c211b, #14100d 65%);
+    position:relative;
+  }
+  .piece .visuel::after{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 70% 30%, rgba(176,141,87,0.16), transparent 65%);
+  }
+  .sceau{
+    position:absolute; top:14px; right:14px;
+    width:52px; height:52px;
+    border-radius:50%;
+    border:1px solid var(--or);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:rgba(20,16,13,0.55);
+    backdrop-filter:blur(2px);
+    text-align:center;
+    line-height:1.1;
+  }
+  .sceau .n{font-family:'Fraunces',serif; font-style:italic; font-size:0.85rem; color:var(--or-clair);}
+  .sceau .txt{font-size:0.42rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--creme-douce); margin-top:1px;}
+  .piece .contenu{padding:1.8rem 1.6rem 2.2rem;}
+  .piece h3{font-size:1.3rem; color:var(--or-clair); margin-bottom:0.7rem;}
+  .piece p{font-size:0.88rem; line-height:1.65; color:var(--creme-douce); margin-bottom:1.6rem;}
+  .piece a.bouton{
+    display:inline-block;
+    font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--or); border-bottom:1px solid var(--or); padding-bottom:3px;
+    transition:color .3s, border-color .3s;
+  }
+  .piece a.bouton:hover{color:var(--or-clair); border-color:var(--or-clair);}
+  @media (max-width:900px){ .pieces{grid-template-columns:1fr;} }
+
+  /* ATELIER PRIVE */
+  .atelier{padding-top:11vh; padding-bottom:11vh; background:linear-gradient(180deg, transparent, rgba(107,30,46,0.08), transparent);}
+  .atelier-intro{
+    max-width:640px; margin:0 auto 5rem; text-align:center;
+    font-size:1rem; line-height:1.8; color:var(--creme-douce);
+  }
+  .etapes{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:3rem;
+    max-width:1100px; margin:0 auto;
+  }
+  .etape{text-align:center; padding:0 1rem;}
+  .etape .num{
+    font-family:'Fraunces',serif; font-style:italic;
+    font-size:2.4rem; color:var(--or); opacity:0.55; margin-bottom:1rem;
+  }
+  .etape h3{font-size:1.1rem; color:var(--creme); margin-bottom:0.9rem;}
+  .etape p{font-size:0.88rem; line-height:1.7; color:var(--creme-douce);}
+  @media (max-width:800px){ .etapes{grid-template-columns:1fr; gap:3rem;} }
+
+  /* TEMOIGNAGES */
+  .temoignages{padding-top:9vh; padding-bottom:9vh; text-align:center;}
+  .temoignages p.intro{
+    max-width:520px; margin:0 auto 3rem;
+    font-size:0.95rem; color:var(--creme-douce); line-height:1.7;
+  }
+  .badges{display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:4rem;}
+  .badge{
+    border:1px solid rgba(176,141,87,0.3);
+    padding:0.7rem 1.6rem;
+    font-size:0.78rem; letter-spacing:0.08em; color:var(--or-clair);
+  }
+  .avis-grille{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+    max-width:1150px; margin:0 auto;
+  }
+  .avis{
+    background:var(--noir-carte);
+    border:1px solid rgba(176,141,87,0.15);
+    padding:2.2rem 1.9rem;
+    text-align:left;
+  }
+  .avis .etoiles{color:var(--or); font-size:0.85rem; letter-spacing:0.2em; margin-bottom:1.2rem;}
+  .avis p.citation{
+    font-family:'Fraunces',serif; font-style:italic;
+    font-size:1rem; line-height:1.65; color:var(--creme-douce); margin-bottom:1.6rem;
+  }
+  .avis .auteur{font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--or-clair);}
+  .avis .contexte{font-size:0.75rem; color:var(--creme-douce); opacity:0.7; margin-top:0.2rem;}
+  @media (max-width:900px){ .avis-grille{grid-template-columns:1fr;} }
+
+  /* BLOG */
+  .blog{padding-top:11vh; padding-bottom:11vh;}
+  .articles{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:2rem;
+    max-width:1200px; margin:0 auto;
+  }
+  .article{background:var(--noir-carte); border:1px solid rgba(176,141,87,0.15);}
+  .article .vignette-article{
+    aspect-ratio:16/10;
+    background:linear-gradient(150deg, #2c211b, #14100d 65%);
+    position:relative;
+  }
+  .article .vignette-article::after{
+    content:'';
+    position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(107,30,46,0.22), transparent 65%);
+  }
+  .article .contenu-article{padding:1.8rem 1.6rem 2.1rem;}
+  .article .categorie{font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--or); margin-bottom:0.8rem; display:block;}
+  .article h3{font-size:1.15rem; color:var(--creme); margin-bottom:0.8rem; line-height:1.3;}
+  .article p{font-size:0.85rem; line-height:1.6; color:var(--creme-douce); margin-bottom:1.4rem;}
+  .article a.bouton{
+    font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--or); border-bottom:1px solid var(--or); padding-bottom:3px;
+  }
+  @media (max-width:900px){ .articles{grid-template-columns:1fr;} }
+
+  /* CONTACT */
+  .contact{padding-top:11vh; padding-bottom:14vh;}
+  .contact-cadre{
+    max-width:640px; margin:0 auto;
+    background:var(--noir-carte);
+    border:1px solid rgba(176,141,87,0.2);
+    padding:3.5rem 3rem;
+  }
+  .contact-cadre p.note{
+    text-align:center; font-size:0.85rem; color:var(--creme-douce);
+    line-height:1.7; margin-bottom:2.4rem;
+  }
+  .champ{margin-bottom:1.4rem;}
+  .champ label{
+    display:block; font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase;
+    color:var(--or); margin-bottom:0.6rem;
+  }
+  .champ input, .champ textarea{
+    width:100%;
+    background:transparent;
+    border:none;
+    border-bottom:1px solid rgba(217,189,140,0.35);
+    color:var(--creme);
+    font-family:'Jost',sans-serif;
+    font-size:0.95rem;
+    padding:0.6rem 0.2rem;
+    outline:none;
+    transition:border-color .3s;
+  }
+  .champ input:focus, .champ textarea:focus{border-color:var(--or);}
+  .champ input::placeholder, .champ textarea::placeholder{color:rgba(217,205,184,0.35);}
+  button.envoyer{
+    width:100%; margin-top:1.2rem;
+    background:var(--or); color:var(--noir);
+    border:none; padding:1rem;
+    font-size:0.8rem; letter-spacing:0.2em; text-transform:uppercase;
+    cursor:pointer; transition:background .3s;
+  }
+  button.envoyer:hover{background:var(--or-clair);}
+
+  /* FOOTER */
+  footer{
+    padding:4rem 8vw 3rem;
+    text-align:center;
+    border-top:1px solid rgba(176,141,87,0.15);
+  }
+  footer .monogramme{margin:0 auto 1.4rem;}
+  footer p{font-size:0.78rem; color:var(--creme-douce); opacity:0.7; line-height:1.8;}
+
+  :focus-visible{outline:1px solid var(--or-clair); outline-offset:3px;}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+</style>
+</head>
+<body>
+
+<div class="fil-or"></div>
+
+<nav>
+  <div class="monogramme">TC</div>
+  <div class="liens">
+    <a href="#lookbook">Lookbook</a>
+    <a href="#atelier">L'Atelier</a>
+    <a href="#temoignages">Avis</a>
+    <a href="#blog">Journal</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">Haute Couture Privée · Cotonou</span>
+  <h1>L'élégance <em>sur-mesure</em>,<br>gravée dans la confidence.</h1>
+  <p class="slogan">Chaque pièce est une œuvre unique, façonnée à la main dans le secret de notre atelier.</p>
+  <a href="#contact" class="cta plein">Entrer dans l'univers</a>
+  <span class="defiler">Découvrir ↓</span>
+</section>
+
+<!-- PHILOSOPHIE -->
+<section class="philosophie">
+  <span class="label">Notre Maison</span>
+  <p>Depuis Cotonou, Tianna Collection de Luxe réinvente la haute couture pour la femme moderne. Chaque création est pensée et confectionnée à la main dans notre espace privé — un savoir-faire d'exception dédié à sublimer vos plus grands moments.</p>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie">
+  <div class="galerie-grille">
+    <div class="vignette"><span>01</span></div>
+    <div class="vignette"><span>02</span></div>
+    <div class="vignette"><span>03</span></div>
+    <div class="vignette"><span>04</span></div>
+    <div class="vignette"><span>05</span></div>
+    <div class="vignette"><span>06</span></div>
+  </div>
+</section>
+
+<!-- LOOKBOOK -->
+<section class="lookbook" id="lookbook">
+  <div class="titre-section">
+    <span class="label">Le Lookbook</span>
+    <h2>Les Créations</h2>
+    <div class="trait"></div>
+  </div>
+  <div class="pieces">
+
+    <div class="piece">
+      <div class="visuel"><div class="sceau"><span class="n">Nº 014</span><span class="txt">Pièce unique</span></div></div>
+      <div class="contenu">
+        <h3>Les Grandes Soirées</h3>
+        <p>Robes de gala et pièces d'exception pour les tapis rouges, anniversaires et soirées de prestige.</p>
+        <a class="bouton" href="#" onclick="commander('Les Grandes Soirées'); return false;">Commander sur-mesure →</a>
+      </div>
+    </div>
+
+    <div class="piece">
+      <div class="visuel"><div class="sceau"><span class="n">Nº 027</span><span class="txt">Pièce unique</span></div></div>
+      <div class="contenu">
+        <h3>Le Mariage Prestige</h3>
+        <p>Robes de mariée uniques et tenues de cortège haut de gamme, pensées pour votre jour le plus précieux.</p>
+        <a class="bouton" href="#" onclick="commander('Le Mariage Prestige'); return false;">Commander sur-mesure →</a>
+      </div>
+    </div>
+
+    <div class="piece">
+      <div class="visuel"><div class="sceau"><span class="n">Nº 008</span><span class="txt">Pièce unique</span></div></div>
+      <div class="contenu">
+        <h3>Le Prêt-à-Porter Chic</h3>
+        <p>Ensembles et pièces exclusives en éditions très limitées, pour un quotidien élevé au rang d'art.</p>
+        <a class="bouton" href="#" onclick="commander('Le Prêt-à-Porter Chic'); return false;">Commander sur-mesure →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ATELIER PRIVE -->
+<section class="atelier" id="atelier">
+  <div class="titre-section">
+    <span class="label">L'Expérience VIP</span>
+    <h2>L'Atelier Privé</h2>
+    <div class="trait"></div>
+  </div>
+  <p class="atelier-intro">Pour vous garantir une attention exclusive et un accompagnement personnalisé, notre styliste vous reçoit uniquement sur rendez-vous, au sein de son espace privé à Cotonou — un lieu calme et confidentiel dédié à la création de votre silhouette.</p>
+  <div class="etapes">
+    <div class="etape">
+      <div class="num">I</div>
+      <h3>Le Contact Initial</h3>
+      <p>Échange autour de votre événement, de vos inspirations et de vos envies.</p>
+    </div>
+    <div class="etape">
+      <div class="num">II</div>
+      <h3>La Rencontre Privée</h3>
+      <p>Prise de mesures et choix des matières dans notre espace à Cotonou, ou consultation guidée à distance pour la diaspora.</p>
+    </div>
+    <div class="etape">
+      <div class="num">III</div>
+      <h3>La Révélation</h3>
+      <p>Essayage final et livraison de votre pièce haute couture, prête à être portée.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <span class="label" style="display:block;">Reconnaissance</span>
+  <h2 style="margin-bottom:1.6rem;">Elles portent Tianna</h2>
+  <p class="intro">Des clientes fidèles et des mariées d'exception ont choisi nos créations pour leurs moments les plus marquants.</p>
+  <div class="badges">
+    <div class="badge">Presse & Mode</div>
+    <div class="badge">Mariées d'Exception</div>
+    <div class="badge">Événements Privés</div>
+  </div>
+  <div class="avis-grille">
+    <div class="avis">
+      <div class="etoiles">★★★★★</div>
+      <p class="citation">« La robe correspondait exactement à ce que j'avais en tête, en mieux. La finition est impeccable, on sent le travail d'orfèvre. »</p>
+      <div class="auteur">Client fidèle</div>
+      <div class="contexte">Robe de soirée, tapis rouge</div>
+    </div>
+    <div class="avis">
+      <div class="etoiles">★★★★★</div>
+      <p class="citation">« L'expérience à l'atelier privé change tout : on se sent écoutée, comprise, jamais pressée. Le résultat était à la hauteur de mon jour J. »</p>
+      <div class="auteur">Cliente mariée</div>
+      <div class="contexte">Robe de mariée sur-mesure</div>
+    </div>
+    <div class="avis">
+      <div class="etoiles">★★★★★</div>
+      <p class="citation">« Chaque détail a été pensé, jusqu'aux perles cousues à la main. C'est ce niveau d'exigence qui fait toute la différence. »</p>
+      <div class="auteur">Cliente diaspora</div>
+      <div class="contexte">Ensemble prêt-à-porter chic</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG / JOURNAL -->
+<section class="blog" id="blog">
+  <div class="titre-section">
+    <span class="label">Le Journal</span>
+    <h2>Conseils & Coulisses</h2>
+    <div class="trait"></div>
+  </div>
+  <div class="articles">
+    <div class="article">
+      <div class="vignette-article"></div>
+      <div class="contenu-article">
+        <span class="categorie">Entretien</span>
+        <h3>Comment entretenir une pièce haute couture</h3>
+        <p>Nettoyage, rangement, repassage : les bons gestes pour préserver l'éclat et la structure de vos créations sur-mesure.</p>
+        <a class="bouton" href="#" onclick="return false;">Lire l'article →</a>
+      </div>
+    </div>
+    <div class="article">
+      <div class="vignette-article"></div>
+      <div class="contenu-article">
+        <span class="categorie">Guide</span>
+        <h3>Choisir la robe parfaite pour votre événement</h3>
+        <p>Morphologie, tissu, saison, symbolique de l'occasion : les questions à se poser avant sa première consultation.</p>
+        <a class="bouton" href="#" onclick="return false;">Lire l'article →</a>
+      </div>
+    </div>
+    <div class="article">
+      <div class="vignette-article"></div>
+      <div class="contenu-article">
+        <span class="categorie">Savoir-faire</span>
+        <h3>Dans les coulisses de l'atelier privé</h3>
+        <p>Du croquis à la dernière retouche : les étapes cachées derrière chaque pièce numérotée de la collection.</p>
+        <a class="bouton" href="#" onclick="return false;">Lire l'article →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="titre-section">
+    <span class="label">Liaison Directe</span>
+    <h2>Contact & Rendez-vous</h2>
+    <div class="trait"></div>
+  </div>
+  <div class="contact-cadre">
+    <p class="note">Les commandes sont internationales — expédition depuis Cotonou vers le reste du monde via DHL et Chronopost. Laissez-nous vos informations, nous vous répondons directement sur WhatsApp.</p>
+
+    <div class="champ">
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" placeholder="Votre nom complet">
+    </div>
+    <div class="champ">
+      <label for="date-evenement">Date de l'événement</label>
+      <input type="text" id="date-evenement" placeholder="Ex : 12 décembre 2026">
+    </div>
+    <div class="champ">
+      <label for="budget">Budget approximatif</label>
+      <input type="text" id="budget" placeholder="Ex : 300 000 - 500 000 FCFA">
+    </div>
+    <div class="champ">
+      <label for="whatsapp">Numéro WhatsApp</label>
+      <input type="text" id="whatsapp" placeholder="+229 ...">
+    </div>
+    <button class="envoyer" onclick="envoyerFormulaire()">Envoyer sur WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  <div class="monogramme">TC</div>
+  <p>Tianna Collection de Luxe — Atelier privé sur rendez-vous, Cotonou, Bénin<br>Expéditions internationales via DHL & Chronopost</p>
+</footer>
+
+<script>
+  // Remplacez ce numéro par le vrai numéro WhatsApp de Tianna (format international, sans le +)
+  const NUMERO_WHATSAPP = "22997036057";
+
+  function commander(nomPiece){
+    const message = `Bonjour Tianna Collection de Luxe, je suis intéressée par le modèle "${nomPiece}" pour un événement...`;
+    const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+
+  function envoyerFormulaire(){
+    const nom = document.getElementById('nom').value || 'Non précisé';
+    const date = document.getElementById('date-evenement').value || 'Non précisée';
+    const budget = document.getElementById('budget').value || 'Non précisé';
+
+    const message = `Bonjour Tianna Collection de Luxe, je m'appelle ${nom}. Je souhaite un rendez-vous pour un événement prévu le ${date}. Budget approximatif : ${budget}.`;
+    const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
+  }
+</script>
+
+</body>
+</html>
